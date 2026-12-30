@@ -10,6 +10,8 @@
 body{margin:0;background:var(--bg);color:var(--text);font:17px/1.65 "Segoe UI",system-ui,sans-serif}
 main{max-width:820px;margin:auto;padding:48px 20px}
 h1{font-size:clamp(2.2rem,8vw,3.6rem);line-height:1.1;margin:0;color:var(--accent)}
+h3{margin:28px 0 4px}
+h4{margin:20px 0 4px;color:var(--accent)}
 h2{margin:56px 0 12px;padding-top:24px;border-top:1px solid var(--line)}
 a{color:var(--accent)}
 img{max-width:100%;border:1px solid var(--line);border-radius:8px}
@@ -23,71 +25,70 @@ img{max-width:100%;border:1px solid var(--line);border-radius:8px}
 <p>Email: <a href="https://mail.google.com/mail/?view=cm&fs=1&to=namhn.work9986@gmail.com" target="_blank">namhn.work9986@gmail.com</a> &nbsp; <a href="https://github.com/hnam1305" target="_blank">GitHub</a></p>
 
 <h2>Customer shopping behavior analysis</h2>
-<p class="muted">Python, PostgreSQL, Power BI. 3,900 customer records.</p>
+<p class="muted">Personal project. Python, PostgreSQL, Power BI.</p>
 <img src="Images/dashboard.png" alt="Power BI dashboard of customer shopping behavior">
-
-<h3>Goal</h3>
-<p>Understand how purchase amounts differ between customer groups, and how subscriptions and discounts appear in shopping behavior.</p>
-
-<h3>Data preparation</h3>
+<p>My university studies focus mainly on software development. I took on this project on my own, outside any course, to learn how to work with data from cleaning to visualization and recommendations.</p>
+<h4>What it is</h4>
+<p>An analysis of 3,900 customer shopping records to understand how purchases differ between customer groups, and how subscriptions and discounts appear in shopping behavior.</p>
+<h4>How I built it</h4>
 <ul>
-<li>Checked 19 columns for data types and missing values.</li>
-<li>Renamed columns to snake_case.</li>
-<li>Created age groups and a purchase frequency column in days.</li>
-<li>Removed the promo code column after confirming it matched the discount column.</li>
-<li>Loaded the cleaned data into PostgreSQL.</li>
+<li>Cleaned and prepared the data with Python (pandas).</li>
+<li>Loaded it into PostgreSQL and answered 10 business questions with SQL.</li>
+<li>Built an interactive Power BI dashboard with filters.</li>
 </ul>
-
-<h3>Analysis and dashboard</h3>
-<p>I answered 10 business questions in SQL, covering purchases by gender and age group, product ratings, discounts, shipping types, customer segments and subscriptions. The Power BI dashboard shows key metrics and comparisons by category and age group, with filters for subscription, gender, category and shipping type.</p>
-
-<h3>Key findings</h3>
+<h4>How it developed</h4>
+<p>I started by checking data quality, then renamed columns and created new ones such as age group. Next I moved from single questions in SQL to a dashboard that compares groups, and finally wrote a report with recommendations and limitations.</p>
+<h4>Key findings and recommendations</h4>
 <ul>
-<li>Subscribers are 27% of records. Their average purchase ($59.49) is close to that of non-subscribers ($59.87).</li>
-<li>Customers with more than 5 previous purchases subscribe more often (27.6% against 22.4%).</li>
-<li>Male customers account for $157,890 of purchases and female customers for $75,191, mainly because there are more male records.</li>
-<li>Young adults have the highest total purchase amount ($62,143), but the gap between age groups is small.</li>
-<li>Hats have the highest share of discounted purchases (50%).</li>
+<li>Subscribers and non-subscribers spend about the same per purchase ($59.49 and $59.87).</li>
+<li>Customers with more than 5 previous purchases subscribe more often (27.6% against 22.4%), so I suggest testing a subscription invitation on repeat buyers.</li>
+<li>No female customer is a subscriber, which should be checked before drawing conclusions about subscriptions.</li>
 </ul>
-
-<h3>Recommendations</h3>
-<ul>
-<li>Test a subscription invitation on some repeat buyers and compare them with a group that is not invited.</li>
-<li>Check why no female customer is a subscriber: a data error or a program issue.</li>
-<li>Try fewer discounts on one product, such as hats, and compare sales before and after.</li>
-</ul>
-
-<h3>Limitations</h3>
-<p>The data has no order date or order ID. All subscribers are male and used a discount, so these effects cannot be separated, and the findings do not prove causes.</p>
-
+<h4>What I gained</h4>
+<p>I practised taking raw data all the way to recommendations, and learned to question a result before trusting it: a difference between groups does not prove a cause.</p>
+<h4>Why it matters next</h4>
+<p>It is a base for Data Analyst and Business Analyst work: asking a clear question, checking the data and explaining the answer to other people.</p>
 <p><a href="https://github.com/hnam1305/customer-shopping-behavior-analysis">View the code and report</a></p>
+
 <h2>Other projects</h2>
 
-
 <h3>VietUrban Life Simulation</h3>
+<p class="muted">Graduation project. Unity, C#, Firebase.</p>
 <img src="Images/vieturban-3.png" alt="VietUrban game screen">
-<p>A cooking and delivery life simulation game, with gameplay, order processing and progression systems written in C#.</p>
-<p>A simple first-person cooking and delivery simulation game, built with Unity and C#. The core gameplay loop:</p>
-<ol>
-<li>Register a food business.</li>
-<li>Buy ingredients.</li>
-<li>Accept orders.</li>
-<li>Cook the dishes.</li>
-<li>Deliver them to customers.</li>
-</ol>
-<p>The game also has a reputation system with penalties, a leaderboard ranked by money, and stamina that the player uses up while playing.</p>
+<h4>What it is</h4>
+<p>A simple first-person cooking and delivery game. The player registers a food business, buys ingredients, accepts orders, cooks and delivers.</p>
+<h4>How I built it</h4>
+<p>Gameplay is written in C# in Unity, including the shop, cooking, orders, delivery, reputation and stamina systems. Firebase handles accounts, cloud save and a leaderboard ranked by money.</p>
+<h4>How it developed</h4>
+<p>I worked in iterative sprints: player controls, shop and economy first; then menus and saving; then cooking; then orders, delivery and reputation; and finally stamina, NPCs, online features and audio. Some ideas from the proposal, such as AI dialogue, were left out to keep the scope realistic.</p>
+<h4>What I gained</h4>
+<p>I learned to break a large idea into small systems, test each one before connecting it to the others, and cut features when time is limited. However, this project I worked in group with my classmate, as some problems appreared during the process, our final project had to be separated into two versions. So not only academic knowledge, but also team-work skill I had learnt.</p>
+<h4>Why it matters next</h4>
+<p><p>It gave me a clearer picture of how a game or software product is built from idea to working version: planning features, connecting separate systems, testing and fixing problems. I can carry that experience into future software projects, especially when working in a team.</p></p>
 <p><a href="https://github.com/hnam1305/PresentProjectDefence">View the code</a></p>
+
 <h3>Expense Tracker</h3>
-<p>A mobile app for managing a company's income and expenses, with each expense classified by category. I built it two ways: a native version in Java and a cross-platform version in Flutter.</p>
+<p class="muted">Academic project. Java, Flutter.</p>
+<h4>What it is</h4>
+<p>A mobile app for managing a company’s income and expenses, with each expense classified by category.</p>
+<h4>How I built it</h4>
+<p>I built two versions: a native app in Java and a cross-platform app in Flutter.</p>
+<h4>How it developed</h4>
+<p>The same core functions, recording transactions and organizing them by category, were implemented in both versions.</p>
+<h4>What I gained</h4>
+<p>Building one product twice showed me the difference between native and cross-platform development.</p>
+<h4>Why it matters next</h4>
+<p>It helped me understand how financial records are structured and categorized, which is useful when analyzing business data.</p>
 <p><a href="https://github.com/hnam1305/CourseWorkMobile">View the code (Native app)</a></p>
 <p><a href="https://github.com/hnam1305/FlutterExpenseTrackerApp">View the code (Cross-platform app)</a></p>
+
 <h2>Skills</h2>
 <p><b>Programming Languages: </b>Python, Java, C#, JavaScript, PHP</p>
-<p><b>Data Analys: </b>Excel, Power BI, Python (Pandas, Matplotlib), Basic Statistic</p>
+<p><b>Data Analysis: </b>Excel, Power BI, Python (Pandas, Matplotlib), Basic Statistics</p>
 <p><b>Database: </b>MySQL, MongoDB, PostgreSQL</p>
 <p><b>Web Development: </b>MEVN Stack, HTML, CSS, Tailwind, Bootstrap</p>
 <p><b>Mobile Development: </b>Flutter, Java</p>
-<p><b>Development Tooks: </b>VS Code, Visual Studio Code, Git, GitHub, Android Studio, Unity</p>
+<p><b>Development Tools: </b>VS Code, Visual Studio, Git, GitHub, Android Studio, Unity</p>
 </main>
 </body>
 </html>
